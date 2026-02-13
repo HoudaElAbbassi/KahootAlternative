@@ -17,19 +17,19 @@ export function createApp() {
     res.json({ status: "ok", uptime: process.uptime() });
   });
 
-  // Serve static files in production
-  if (process.env.NODE_ENV === "production") {
-    const publicDir = path.join(__dirname, "../public");
-    app.use(express.static(publicDir));
+  // Serve static files (built client)
+  const publicDir = path.join(__dirname, "../public");
+  app.use(express.static(publicDir));
 
-    // SPA fallback
-    app.get("*", (req, res, next) => {
-      if (req.path.startsWith("/api") || req.path.startsWith("/socket.io") || req.path === "/health") {
-        return next();
-      }
-      res.sendFile(path.join(publicDir, "index.html"));
+  // SPA fallback — serve index.html for all non-API routes
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api") || req.path.startsWith("/socket.io") || req.path === "/health") {
+      return next();
+    }
+    res.sendFile(path.join(publicDir, "index.html"), (err) => {
+      if (err) next();
     });
-  }
+  });
 
   return app;
 }
