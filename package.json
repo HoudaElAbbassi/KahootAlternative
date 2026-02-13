@@ -9,6 +9,9 @@
     "start": "node server/dist/index.js",
     "postinstall": "npm run build -w shared"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "devDependencies": {
     "concurrently": "^9.1.0",
     "typescript": "^5.7.0"
