@@ -1,0 +1,12 @@
+export const MAX_PLAYERS = 60;
+export const PIN_LENGTH = 6;
+export const DEFAULT_TIME_LIMIT = 20; // seconds
+export const MAX_SCORE_PER_QUESTION = 1000;
+export const MAX_STREAK_BONUS = 200;
+export const STREAK_BONUS_PER_CORRECT = 50;
+export const MIN_NICKNAME_LENGTH = 1;
+export const MAX_NICKNAME_LENGTH = 15;
+export const GAME_START_COUNTDOWN = 3; // seconds
+export const HOST_RECONNECT_GRACE_PERIOD = 30_000; // ms
+export const PLAYER_RECONNECT_GRACE_PERIOD = 60_000; // ms
+export const ANSWER_OPTIONS_COUNT = 4;
